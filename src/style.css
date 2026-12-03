@@ -347,3 +347,9 @@ body:has(.gallery-viewer[open]){overflow:hidden}
 .review-grid figcaption{font-weight:700}
 .review-moderation{margin-top:48px}
 .review-moderation article{margin:12px 0;overflow-wrap:anywhere}
+.review-response{margin-top:18px;padding:16px 18px;background:#17604408;border-left:3px solid #176044}
+.review-response strong{font-size:.88rem;color:#176044}
+.review-response p{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 0}
+.review-response-form{margin-top:20px;padding-top:20px;border-top:1px solid #ded3bd}
+.review-response-form textarea{width:100%;margin-top:8px;box-sizing:border-box}
+.review-moderation .review-delete{color:#9b2929}

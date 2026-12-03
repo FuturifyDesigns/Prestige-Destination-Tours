@@ -7,11 +7,17 @@ export default function Reviews() {
   const [version, setVersion] = useState(0)
   const [notice, setNotice] = useState('')
   const [saving, setSaving] = useState(false)
+  useEffect(() => {
+    const refresh = () => { if (!document.hidden) setVersion(value => value + 1) }
+    const timer = window.setInterval(refresh, 30000)
+    window.addEventListener('focus', refresh)
+    return () => { window.clearInterval(timer); window.removeEventListener('focus', refresh) }
+  }, [])
 
   useEffect(() => {
     if (!db) return
     const controller = new AbortController()
-    db.from('guest_reviews').select('id,name,rating,message').eq('published',true)
+    db.from('guest_reviews').select('id,name,rating,message,staff_response').eq('published',true)
       .order('created_at',{ascending:false}).limit(6).abortSignal(controller.signal)
       .then(({data}) => {if (!controller.signal.aborted && data) setReviews(data)})
     return () => controller.abort()
@@ -61,6 +67,7 @@ export default function Reviews() {
     {reviews.length > 0 && <div className="review-grid">{reviews.map(review => <figure key={review.id}>
       <span className="review-stars" aria-label={review.rating + ' out of 5 stars'}>{'★'.repeat(review.rating)}{'☆'.repeat(5-review.rating)}</span>
       <blockquote>{review.message}</blockquote><figcaption>{review.name}</figcaption>
+      {review.staff_response && <div className="review-response"><strong>Response from Prestige</strong><p>{review.staff_response}</p></div>}
     </figure>)}</div>}
   </section>
 }
